@@ -1,0 +1,36 @@
+{
+  "ruleCollectionGroups": [
+    {
+      "name": "rcg-partner-egress",
+      "priority": 200,
+      "ruleCollections": [
+        {
+          "ruleCollectionType": "FirewallPolicyFilterRuleCollection",
+          "name": "nrc-partner-egress",
+          "action": {
+            "type": "Allow"
+          },
+          "priority": 200,
+          "rules": [
+            {
+              "ruleType": "NetworkRule",
+              "name": "allow-partner",
+              "ipProtocols": [
+                "TCP"
+              ],
+              "sourceAddresses": [
+                "*"
+              ],
+              "destinationAddresses": [
+                "PARTNER_SERVICE_IP"
+              ],
+              "destinationPorts": [
+                "PARTNER_SERVICE_PORT"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
