@@ -1,13 +1,13 @@
-# Cloud‑Secure Egress Firewall Policy 🚦🛡️
+# Cloud‑Secure Egress Firewall Policy
 
 ![Redaction Badge](https://img.shields.io/badge/REDACTED-no%20secrets%2C%20no%20IPs%2C%20no%20tenant%20details-success)
 
-> Clean, production‑ready documentation and scripts to implement a **tight cloud egress policy** for workloads that must reach a specific partner/service endpoint via a centralized firewall chain.  
-> ✅ **No sensitive info** included. Replace placeholders before use.
+> Reference runbook and scripts for least-privilege cloud egress through a centralized firewall chain, including workloads that need a specific partner or service endpoint.  
+> **No sensitive info** included. Replace placeholders before use.
 
 ---
 
-## 🎯 Goals
+## Goals
 
 - Enforce **least‑privilege outbound** connectivity (egress) from application subnets.
 - Route traffic through a **centralized firewall** (e.g., Cloud Firewall) and optionally an **NVA chain**.
@@ -16,7 +16,7 @@
 
 ---
 
-## 🧭 Architecture Overview
+## Architecture Overview
 
 - **Hub‑and‑Spoke** network:
   - **Spokes**: Workload subnets with a UDR default route (`0.0.0.0/0 → VirtualAppliance`) to a hub firewall.
@@ -47,21 +47,21 @@ sequenceDiagram
 
 ---
 
-## 🔄 Delivery Lifecycle (Stages)
+## Delivery Lifecycle (Stages)
 
-1. **Discover** – Inventory egress needs, capture ports, protocols, and target IPs/FQDNs. 🧾  
-2. **Design** – Decide hub/spoke, route tables, policy structure, and rule groups. 🧩  
-3. **Build** – Deploy firewall policy, rule collection groups, UDRs, and peering. 🧱  
-4. **Validate** – Test flows with packet captures, logs, and synthetic probes. ✅  
-5. **Cutover** – Apply UDRs or DNS changes; monitor closely. 🎛️  
-6. **Operate** – Enable logging, alerts, dashboards; document change process. 📈  
-7. **Evolve** – Review regularly, tighten rules, rotate diagnostics, audit. ♻️
+1. **Discover** – Inventory egress needs, capture ports, protocols, and target IPs/FQDNs.  
+2. **Design** – Decide hub/spoke, route tables, policy structure, and rule groups.  
+3. **Build** – Deploy firewall policy, rule collection groups, UDRs, and peering.  
+4. **Validate** – Test flows with packet captures, logs, and synthetic probes.  
+5. **Cutover** – Apply UDRs or DNS changes; monitor closely.  
+6. **Operate** – Enable logging, alerts, dashboards; document change process.  
+7. **Evolve** – Review regularly, tighten rules, rotate diagnostics, audit.
 
 Detailed procedures live in: [`RUNBOOK.md`](RUNBOOK.md) and the `docs/` folder.
 
 ---
 
-## 📦 What’s in this repo?
+## What’s in this repo?
 
 - `RUNBOOK.md` – Step‑by‑step operator guide (build, validate, cutover, rollback).
 - `docs/` – Focused reference docs:
@@ -74,7 +74,7 @@ Detailed procedures live in: [`RUNBOOK.md`](RUNBOOK.md) and the `docs/` folder.
 
 ---
 
-## 🧩 Redaction & Privacy
+## Redaction & Privacy
 
 - **This repository is intentionally redacted.**  
   - No organization names, no public IPs, no hostnames, no tenant IDs, no credentials.  
@@ -82,7 +82,7 @@ Detailed procedures live in: [`RUNBOOK.md`](RUNBOOK.md) and the `docs/` folder.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # 1) Clone your empty remote and scaffold this project
@@ -98,19 +98,19 @@ git push -u origin main
 
 ---
 
-## 🧪 Validation Snippets
+## Validation Snippets
 
 - Use `Test-NetConnection` (Windows) or `nc`/`curl` (Linux) to verify routes and ACLs.
 - Inspect firewall logs for rule hits; verify deny noise is minimized.
 
 ---
 
-## 📄 License
+## License
 
 MIT (or your org’s standard license).
 
 ---
 
-## 🔖 Suggested Tags
+## Suggested Tags
 
 `cloud-security` · `egress` · `firewall` · `hub-and-spoke` · `nva` · `policy-as-code`
